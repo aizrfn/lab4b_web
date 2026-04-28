@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Collection Display</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <h1>Check the Console for Book Details</h1>
+
+    <script>
+        $(document).ready(function() {
+            // Load the JSON file
+            $.getJSON("books.json", function(data) {
+                
+                // 1. The title of the first book [cite: 11]
+                console.log("First Book Title: " + data[0].title);
+
+                // 2. The author of the second book [cite: 12]
+                console.log("Second Book Author: " + data[1].author);
+
+                // 3. The genres of all books [cite: 13]
+                console.log("All Genres:");
+                $.each(data, function(index, book) {
+                    console.log("Book " + (index + 1) + " Genres: " + book.genres.join(", "));
+                });
+            });
+        });
+    </script>
+</body>
+</html>
